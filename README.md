@@ -34,6 +34,17 @@
   [aka.ms/chad.a.hage](https://aka.ms/chad.a.hage), or
   find me at [chadhage.github.io](https://chadhage.github.io/).
 
+## Projects gallery
+
+The [projects page](./site/projects.html) includes public repositories owned
+by [chadhage](https://github.com/chadhage?tab=repositories), including early-stage
+placeholders, with Deming intentionally excluded. It is a static gallery that
+works when opened directly as a local file, without a GitHub API request. When
+refreshing the gallery, compare it with the complete public repository list,
+preserving this exclusion while adding, removing, or renaming cards as needed.
+Include a GitHub Pages link only when the repository has a published site, using
+its current published URL.
+
 ## Resume photo
 
 The [resume](./site/resume.html) shows the profile photo by default. Use
