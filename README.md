@@ -43,7 +43,9 @@ works when opened directly as a local file, without a GitHub API request. When
 refreshing the gallery, compare it with the complete public repository list,
 preserving this exclusion while adding, removing, or renaming cards as needed.
 Include a GitHub Pages link only when the repository has a published site, using
-its current published URL.
+its current published URL. Keep the cards ordered oldest to newest by repository
+creation date; the projects page also provides alphabetical and both chronological
+sort directions.
 
 ## Resume photo
 
