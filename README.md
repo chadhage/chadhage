@@ -47,6 +47,16 @@ its current published URL. Keep the cards ordered oldest to newest by repository
 creation date; the projects page also provides alphabetical and both chronological
 sort directions.
 
+## Repository gallery automation
+
+The GitHub Actions workflow in [pages.yml](./.github/workflows/pages.yml) rebuilds
+the projects gallery from public repositories owned by `chadhage` every six hours,
+on manual dispatch, on repository push, and when a `repository-created` or
+`sync-projects` repository-dispatch event is received. Existing custom card titles
+and descriptions are preserved; newly discovered repositories receive a generated
+title and description fallback. Private repositories, forks, and names listed in
+`EXCLUDED_REPOS` are omitted.
+
 ## Resume photo
 
 The [resume](./site/resume.html) shows the profile photo by default. Use

@@ -1,25 +1,66 @@
-name: Deploy GitHub Pages
+name: Sync projects and deploy GitHub Pages
 
 on:
   push:
     branches: [main]
   workflow_dispatch:
+  repository_dispatch:
+    types: [repository-created, sync-projects]
+  schedule:
+    - cron: "0 */6 * * *"
 
 permissions:
-  contents: read
+  contents: write
+  pages: write
+  id-token: write
 
 concurrency:
-  group: pages
+  group: sync-projects-pages
   cancel-in-progress: false
 
 jobs:
-  build:
+  sync:
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+
+      - name: Sync public repositories
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_OWNER: chadhage
+          EXCLUDED_REPOS: deming
+        run: python .github/scripts/sync_projects.py
+
+      - name: Commit project changes
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git diff --quiet -- site/projects.html; then
+            echo "Projects are already synchronized."
+            exit 0
+          fi
+          git add site/projects.html
+          git commit -m "Sync projects with GitHub repositories"
+          git push origin HEAD:main
+
+  build:
+    needs: sync
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
       - name: Configure Pages
         uses: actions/configure-pages@v5
+
       - name: Upload public site
         uses: actions/upload-pages-artifact@v3
         with:
